@@ -34,6 +34,15 @@ cp maven-version.sh ~/.config/starship/maven-version.sh
 ```
 See [Starship modules](#starship-modules) for what the custom modules do.
 
+### 4b. Same prompt for root
+Root reads its own `/root/.config/starship.toml`. Without it, Starship falls back to its defaults (`root in ...` instead of `root ~`). Give root a copy of the same config (run as the normal user, the script asks for `sudo`):
+```bash
+./install-root.sh
+```
+It installs root-owned copies of `starship.toml` and `maven-version.sh` in `/root/.config` and adds `starship init` to `/root/.bashrc` if missing. Re-run it after changing `starship.toml`.
+
+Copies and not `STARSHIP_CONFIG` pointing to the user's file: Starship runs the `custom.*` commands, so root would run a file the normal user can edit.
+
 ### 5. (Optional) Nerd Font for icons
 If you see squares instead of Java / Git / etc. icons:
 ```bash
