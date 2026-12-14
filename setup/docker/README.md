@@ -38,3 +38,26 @@ Log out / log back in to activate the group in the session.
 ## Verification
 - `docker run hello-world` works **without `sudo`**
 - `docker --version` responds
+
+## Containers and boot
+
+`systemctl enable docker` starts the Docker **daemon** at boot.
+Containers only start with it if their restart policy asks for it
+(`always` or `unless-stopped`).
+
+The services in this repo use `restart: "no"`: nothing starts with the PC,
+each container runs only when started by hand
+(see [`services/databases/`](../../services/databases/)).
+
+Check the policy of the existing containers:
+```bash
+docker inspect -f '{{.Name}} {{.HostConfig.RestartPolicy.Name}}' $(docker ps -aq)
+```
+
+Change it on a container without stopping it:
+```bash
+docker update --restart=no <container>
+```
+
+A compose project gets the new policy on its next `docker compose up -d`,
+which recreates the container (named volumes are kept).

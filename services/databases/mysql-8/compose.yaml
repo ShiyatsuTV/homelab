@@ -1,0 +1,30 @@
+# Reusable MySQL 8.4 (LTS): one instance = one .env file
+#
+#   cp template.env.example dev.env
+#   ./mysql.sh dev.env up                (or: docker compose --env-file dev.env up -d)
+#
+# The compose project name comes from CONTAINER_NAME (not from the folder name),
+# so several instances can run from this same folder without interfering.
+
+name: ${CONTAINER_NAME:?CONTAINER_NAME is missing, pass a file with --env-file}
+
+services:
+  mysql:
+    image: ${MYSQL_IMAGE:-mysql:8.4}
+    container_name: ${CONTAINER_NAME}
+    restart: "no"   # never start with the PC, only on demand
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD is missing}
+    ports:
+      - "${MYSQL_PORT:?MYSQL_PORT is missing}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - mysql_network
+
+volumes:
+  mysql_data:
+    name: ${VOLUME_NAME:?VOLUME_NAME is missing}
+
+networks:
+  mysql_network:

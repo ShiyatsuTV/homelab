@@ -3,8 +3,10 @@
 ## Inspect listener services
 
 ```bash
-docker exec -it oracle-db lsnrctl status
+docker exec -it <container> lsnrctl status
 ```
+
+`<container>` is the `CONTAINER_NAME` of the instance (e.g. `oracle-xe21`, see [`services/databases/`](../services/databases/)).
 
 The `Services Summary` block lists every entry point the listener exposes:
 

@@ -12,8 +12,8 @@
 *.key
 *.pem
 
-# Exception : .env volontairement versionné pour installations locales
-!services/oracle-xe/.env
+# Database instances: one .env per instance, only template.env.example is committed
+services/databases/**/*.env
 
 # Exports DokuWiki (documentation interne, jamais commitée)
 *.dokuwiki

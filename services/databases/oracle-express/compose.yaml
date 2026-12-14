@@ -1,0 +1,25 @@
+# Reusable Oracle XE 21c: one instance = one .env file
+#
+#   cp template.env.example dev.env
+#   ./oracle.sh dev.env up                (or: docker compose --env-file dev.env up -d)
+#
+# The compose project name comes from CONTAINER_NAME (not from the folder name),
+# so several instances can run from this same folder without interfering.
+
+name: ${CONTAINER_NAME:?CONTAINER_NAME is missing, pass a file with --env-file}
+
+services:
+  oracle:
+    image: ${ORACLE_IMAGE:-container-registry.oracle.com/database/express:21.3.0-xe}
+    container_name: ${CONTAINER_NAME}
+    restart: "no"   # never start with the PC, only on demand
+    environment:
+      ORACLE_PWD: ${ORACLE_PWD:?ORACLE_PWD is missing}   # SYS/SYSTEM password
+    ports:
+      - "${ORACLE_PORT:?ORACLE_PORT is missing}:1521"    # Listener
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+
+volumes:
+  oracle_data:
+    name: ${VOLUME_NAME:?VOLUME_NAME is missing}

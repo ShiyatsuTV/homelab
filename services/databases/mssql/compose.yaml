@@ -1,0 +1,26 @@
+# Reusable SQL Server: one instance = one .env file
+#
+#   cp template.env.example dev.env
+#   ./mssql.sh dev.env up                (or: docker compose --env-file dev.env up -d)
+#
+# The compose project name comes from CONTAINER_NAME (not from the folder name),
+# so several instances can run from this same folder without interfering.
+
+name: ${CONTAINER_NAME:?CONTAINER_NAME is missing, pass a file with --env-file}
+
+services:
+  mssql:
+    image: ${MSSQL_IMAGE:-mcr.microsoft.com/mssql/server:2025-latest}
+    container_name: ${CONTAINER_NAME}
+    restart: "no"   # never start with the PC, only on demand
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?MSSQL_SA_PASSWORD is missing}
+    ports:
+      - "${MSSQL_PORT:?MSSQL_PORT is missing}:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+
+volumes:
+  mssql_data:
+    name: ${VOLUME_NAME:?VOLUME_NAME is missing}
