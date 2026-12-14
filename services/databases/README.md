@@ -12,6 +12,7 @@ Each folder can run **several instances** of the same database, one per `.env` f
 | [`mssql/`](mssql/) | SQL Server 2025 | `mcr.microsoft.com/mssql/server:2025-latest` | 1433 |
 
 The default ports differ, so every database can run at the same time.
+JDBC drivers and their Maven links: see [`notes/jdbc-drivers.md`](../../notes/jdbc-drivers.md).
 
 ## How it works
 
