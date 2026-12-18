@@ -1,6 +1,6 @@
 # Databases
 
-Local database containers for development: MySQL, Oracle and SQL Server.
+Local database containers for development: MySQL, Oracle, SQL Server and VictoriaMetrics (time series).
 Each folder can run **several instances** of the same database, one per `.env` file.
 
 | Folder | Database | Image | Default port |
@@ -10,6 +10,7 @@ Each folder can run **several instances** of the same database, one per `.env` f
 | [`oracle-express/`](oracle-express/) | Oracle XE 21c | `container-registry.oracle.com/database/express:21.3.0-xe` | 1521 |
 | [`oracle-free/`](oracle-free/) | Oracle Database Free 26ai | `container-registry.oracle.com/database/free:23.26.4.0` | 1522 |
 | [`mssql/`](mssql/) | SQL Server 2025 | `mcr.microsoft.com/mssql/server:2025-latest` | 1433 |
+| [`victoriametrics/`](victoriametrics/) | VictoriaMetrics (time series, Graphite input) | `victoriametrics/victoria-metrics:v1.158.0` | 8428 (HTTP), 2003 (Graphite) |
 
 The default ports differ, so every database can run at the same time.
 JDBC drivers and their Maven links: see [`notes/jdbc-drivers.md`](../../notes/jdbc-drivers.md).
@@ -43,7 +44,7 @@ Then edit `dev.env`:
 | `*_PORT` | Port published on the host | yes |
 | `VOLUME_NAME` | Docker volume holding the data | yes |
 | `*_IMAGE` | Image and tag to run | no |
-| `*_PASSWORD` / `ORACLE_PWD` | Root / SYS / sa password | no |
+| `*_PASSWORD` / `ORACLE_PWD` | Root / SYS / sa password (none for VictoriaMetrics) | no |
 
 - Keep the password between **single quotes**: the value is then taken literally,
   even with `$`, `\` or `"` in it.
@@ -53,7 +54,7 @@ Then edit `dev.env`:
 
 ## Script usage
 
-Each folder has its own script (`mysql.sh`, `oracle.sh` or `mssql.sh`).
+Each folder has its own script (`mysql.sh`, `oracle.sh`, `mssql.sh` or `victoriametrics.sh`).
 The first argument is the `.env` file, the second is the action (`up` by default):
 
 ```bash
@@ -73,7 +74,7 @@ The first argument is the `.env` file, the second is the action (`up` by default
 | `logs` | Follow the logs |
 | `ps` | Show the container status |
 | `config` | Print the resolved compose file, with the variables filled in |
-| `shell` | Open the database client inside the container |
+| `shell` | Open the database client inside the container (`sh` for VictoriaMetrics) |
 
 Run the script without arguments to print this help.
 The `.env` path can be relative to the current folder or to the script folder,

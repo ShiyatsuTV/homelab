@@ -12,7 +12,7 @@ cp template.env.example dev.env
 ./victoriametrics.sh dev.env up
 ```
 Same actions as the database scripts (`stop`, `upgrade`, `purge`…):
-see [`../databases/README.md`](../databases/README.md#script-usage).
+see [`../README.md`](../README.md#script-usage).
 Here `shell` opens `sh` inside the container.
 
 ## Access

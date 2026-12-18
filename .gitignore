@@ -12,9 +12,8 @@
 *.key
 *.pem
 
-# Service instances: one .env per instance, only template.env.example is committed
+# Database instances: one .env per instance, only template.env.example is committed
 services/databases/**/*.env
-services/victoriametrics/*.env
 
 # Exports DokuWiki (documentation interne, jamais commitée)
 *.dokuwiki

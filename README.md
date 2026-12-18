@@ -7,7 +7,7 @@ Personal repo centralizing notes, documentation, and scripts.
 | Folder | Content |
 |---|---|
 | [`setup/`](setup/) | Machine install procedures (WSL, Docker, Git, terminal, VPN…) |
-| [`services/`](services/) | Self-hosted Docker services (VictoriaMetrics, Redpeaks, Dokuwiki, Nexus, [databases](services/databases/): MySQL, Oracle, SQL Server) |
+| [`services/`](services/) | Self-hosted Docker services (Redpeaks, Dokuwiki, Nexus, [databases](services/databases/): MySQL, Oracle, SQL Server, VictoriaMetrics) |
 | [`scripts/`](scripts/) | Generic utility scripts |
 | [`tools/`](tools/) | Setup and config of tools I use (Claude Code, etc.) |
 | [`notes/`](notes/) | Cheatsheets and memos (Oracle, [JDBC drivers](notes/jdbc-drivers.md), [Steam on Fedora](notes/steam/)…) |
