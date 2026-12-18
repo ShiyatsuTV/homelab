@@ -18,8 +18,9 @@ services:
       - -graphiteListenAddr=:2003
       - -retentionPeriod=${VM_RETENTION_PERIOD:-1}
     ports:
-      - "${VM_HTTP_PORT:?VM_HTTP_PORT is missing}:8428"          # HTTP API + UI (vmui)
-      - "${VM_GRAPHITE_PORT:?VM_GRAPHITE_PORT is missing}:2003"  # Graphite plain text (TCP)
+      # No authentication: bound to this PC only unless VM_BIND_ADDR says otherwise
+      - "${VM_BIND_ADDR:-127.0.0.1}:${VM_HTTP_PORT:?VM_HTTP_PORT is missing}:8428"          # HTTP API + UI (vmui)
+      - "${VM_BIND_ADDR:-127.0.0.1}:${VM_GRAPHITE_PORT:?VM_GRAPHITE_PORT is missing}:2003"  # Graphite plain text (TCP)
     volumes:
       - vm_data:/victoria-metrics-data
     networks:

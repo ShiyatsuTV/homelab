@@ -19,6 +19,9 @@ Here `shell` opens `sh` inside the container.
 - HTTP API: `http://localhost:8428` (`VM_HTTP_PORT` in the `.env`)
 - UI (vmui): http://localhost:8428/vmui
 - Graphite ingestion (TCP): `localhost:2003` (`VM_GRAPHITE_PORT`)
+- Reachable **from this PC only** by default (`VM_BIND_ADDR=127.0.0.1`).
+  VictoriaMetrics has no authentication: set `VM_BIND_ADDR=0.0.0.0` only when another
+  machine or a Docker container has to send metrics, and only on a trusted network.
 - Quick test:
   ```bash
   echo "test.metric 42 $(date +%s)" | nc -q0 localhost 2003

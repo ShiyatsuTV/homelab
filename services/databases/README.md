@@ -44,6 +44,7 @@ Then edit `dev.env`:
 | `*_PORT` | Port published on the host | yes |
 | `VOLUME_NAME` | Docker volume holding the data | yes |
 | `*_IMAGE` | Image and tag to run | no |
+| `VM_BIND_ADDR` | VictoriaMetrics only: `127.0.0.1` = this PC only (default), `0.0.0.0` = whole network | no |
 | `*_PASSWORD` / `ORACLE_PWD` | Root / SYS / sa password (none for VictoriaMetrics) | no |
 
 - Keep the password between **single quotes**: the value is then taken literally,
