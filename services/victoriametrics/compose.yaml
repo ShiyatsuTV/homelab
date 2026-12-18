@@ -1,0 +1,33 @@
+# Reusable VictoriaMetrics (single node): one instance = one .env file
+#
+#   cp template.env.example dev.env
+#   ./victoriametrics.sh dev.env up      (or: docker compose --env-file dev.env up -d)
+#
+# The compose project name comes from CONTAINER_NAME (not from the folder name),
+# so several instances can run from this same folder without interfering.
+
+name: ${CONTAINER_NAME:?CONTAINER_NAME is missing, pass a file with --env-file}
+
+services:
+  victoriametrics:
+    image: ${VM_IMAGE:-victoriametrics/victoria-metrics:v1.158.0}
+    container_name: ${CONTAINER_NAME}
+    restart: "no"   # never start with the PC, only on demand
+    command:
+      - -storageDataPath=/victoria-metrics-data
+      - -graphiteListenAddr=:2003
+      - -retentionPeriod=${VM_RETENTION_PERIOD:-1}
+    ports:
+      - "${VM_HTTP_PORT:?VM_HTTP_PORT is missing}:8428"          # HTTP API + UI (vmui)
+      - "${VM_GRAPHITE_PORT:?VM_GRAPHITE_PORT is missing}:2003"  # Graphite plain text (TCP)
+    volumes:
+      - vm_data:/victoria-metrics-data
+    networks:
+      - vm_network
+
+volumes:
+  vm_data:
+    name: ${VOLUME_NAME:?VOLUME_NAME is missing}
+
+networks:
+  vm_network:
